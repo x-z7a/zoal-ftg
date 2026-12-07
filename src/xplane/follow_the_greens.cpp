@@ -289,12 +289,6 @@ void plan_current() {
   if (!route) {
     return;
   }
-  if (route->points.empty()) {
-    // TODO: find the points from the names, over the airport's taxi network
-    // (apt.dat rows 1201, 1202 and 1204). See README, "Status".
-    log("route at " + route->airport + " has no points; routes given by name are not resolved yet");
-    return;
-  }
   auto points = route->points;
   if (const auto lines = centerlines_for(route->airport)) {
     points = core::snap_to_centerlines(points, *lines);
@@ -364,6 +358,8 @@ void tick() {
   light(now);
 }
 
+XPLMFlightLoopID g_flight_loop = nullptr;
+
 float flight_loop(float, float, int, void *) {
   tick();
   return -1.0f; // every frame, for the pulse
@@ -388,7 +384,13 @@ void start(const Options &options) {
   g_lat = XPLMFindDataRef("sim/flightmodel/position/latitude");
   g_lon = XPLMFindDataRef("sim/flightmodel/position/longitude");
   g_airport_lights = XPLMFindDataRef("sim/graphics/scenery/airport_light_level");
-  XPLMRegisterFlightLoopCallback(flight_loop, -1.0f, nullptr);
+  // Before the flight model: X-Plane wants instances made and destroyed there.
+  XPLMCreateFlightLoop_t loop{};
+  loop.structSize = sizeof(loop);
+  loop.phase = xplm_FlightLoop_Phase_BeforeFlightModel;
+  loop.callbackFunc = flight_loop;
+  g_flight_loop = XPLMCreateFlightLoop(&loop);
+  XPLMScheduleFlightLoop(g_flight_loop, -1.0f, 1);
   g_started = true;
 }
 
@@ -397,7 +399,8 @@ void stop() {
     return;
   }
   g_started = false;
-  XPLMUnregisterFlightLoopCallback(flight_loop, nullptr);
+  XPLMDestroyFlightLoop(g_flight_loop);
+  g_flight_loop = nullptr;
   clear_route();
   g_objects_tried = false;
   for (auto &reader : g_readers) {

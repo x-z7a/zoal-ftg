@@ -1,5 +1,5 @@
 // The example host: X-Plane's own ATC in, zoal_ftg's green lights out.
-#include "atc_source.hpp"
+#include "atc_log.hpp"
 
 #include "zoal_ftg/follow_the_greens.hpp"
 
@@ -8,16 +8,25 @@
 #include "XPLMUtilities.h"
 
 #include <cstdio>
+#include <optional>
 #include <string>
-#include <utility>
 
 namespace {
 
 constexpr float kPollS = 1.0f;
 
+struct AtcLog {
+  atc_log::Tail tail;
+  atc_log::Parser parser;
+};
+std::optional<AtcLog> g_atc;
+
 float poll_atc(float, float, int, void *) {
-  if (auto route = atc_source::poll()) {
-    zoal_ftg::set_route(std::move(*route));
+  g_atc->tail.read_into(g_atc->parser);
+  if (const auto &route = g_atc->parser.route()) {
+    zoal_ftg::set_route(*route);
+  } else {
+    zoal_ftg::clear_route();
   }
   return kPollS;
 }
@@ -50,12 +59,17 @@ PLUGIN_API int XPluginEnable() {
   zoal_ftg::Options options;
   options.objects_dir = plugin_root() + "/objects";
   zoal_ftg::start(options);
+  char system_path[1024] = {};
+  XPLMGetSystemPath(system_path);
+  // From the top: a clearance given before the plugin was enabled counts.
+  g_atc.emplace(AtcLog{atc_log::Tail(std::string(system_path) + "Log_ATC.txt"), {}});
   XPLMRegisterFlightLoopCallback(poll_atc, kPollS, nullptr);
   return 1;
 }
 
 PLUGIN_API void XPluginDisable() {
   XPLMUnregisterFlightLoopCallback(poll_atc, nullptr);
+  g_atc.reset();
   zoal_ftg::stop();
 }
 

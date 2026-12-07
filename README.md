@@ -38,20 +38,21 @@ make install-plugin  # into ~/X-Plane 12, or XPLANE_PLUGINS_DIR=
 From another CMake project, set `ZOAL_FTG_XPLANE_SDK`, `add_subdirectory` this
 one and link `zoal_ftg::zoal_ftg`.
 
-## Status
+## The example and X-Plane's ATC
 
-A route given with `points` is lit, by the code zoal-atc uses. Two parts are
-not written, so the example plugin loads but lights nothing:
+X-Plane offers no SDK call or dataref for its ATC, but it writes
+`Log_ATC.txt` as it runs, and with each taxi clearance the route's waypoints.
+The example follows that file (`examples/xplane_atc/atc_log.hpp` has the
+lines it reads). It lights the waypoints issued once they are read back, and
+puts them out when ATC's status for the aircraft is no longer taxi.
 
-1. **Routes by name.** X-Plane's ATC says "runway 25 via A, B", not
-   coordinates. The library has to find the points over the airport's taxi
-   network (apt.dat rows 1201, 1202, 1204). In zoal-atc the console does this
-   (`internal/atc/ground/route.go` in the atc repo). Goes in `src/core`, called
-   for a route without `points` in `src/xplane/follow_the_greens.cpp`.
-2. **Reading X-Plane's ATC** (`examples/xplane_atc/atc_source.cpp`). The SDK
-   (4.4.0) has no call for ATC text and `DataRefs.txt` no dataref. To check in
-   the sim: whether `Log_ATC.txt` records a taxi clearance given to the user,
-   and what the command `sim/developer/dump_atc_state_to_log` writes.
+The format is undocumented and was read from one clearance, a departure from
+KASE in X-Plane 12.4.4. Not seen yet: taxi to a gate, and a clearance that
+stops short of a runway to cross. The stop bar goes on the last waypoint issued
+when the controller says "hold short of runway"; that this is the holding
+point is inferred from that one clearance.
+
+Don't run the example beside zoal-atc: both light routes.
 
 ## License
 

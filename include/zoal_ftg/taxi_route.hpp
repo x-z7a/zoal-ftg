@@ -17,12 +17,7 @@ struct RoutePoint {
 struct TaxiRoute {
   // ICAO code, as in apt.dat.
   std::string airport;
-  // The clearance as said: "runway 25 via A, B" is destination "25" and
-  // taxiways {"A", "B"}.
-  std::vector<std::string> taxiways;
-  std::string destination;
-  // The route in order, for an ATC that knows where it runs. Left empty, the
-  // route is to be found from the names above (not implemented yet).
+  // The route in order, to where the clearance ends.
   std::vector<RoutePoint> points;
 };
 
@@ -31,8 +26,7 @@ inline bool operator==(const RoutePoint &a, const RoutePoint &b) {
 }
 
 inline bool operator==(const TaxiRoute &a, const TaxiRoute &b) {
-  return a.airport == b.airport && a.taxiways == b.taxiways && a.destination == b.destination &&
-         a.points == b.points;
+  return a.airport == b.airport && a.points == b.points;
 }
 
 inline bool operator!=(const TaxiRoute &a, const TaxiRoute &b) { return !(a == b); }

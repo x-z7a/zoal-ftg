@@ -69,10 +69,16 @@ endif()
 
 if(ZOAL_FTG_BUILD_TESTS)
     enable_testing()
-    foreach(_test centerlines lead_on_lights scenery)
+    foreach(_test atc_log centerlines lead_on_lights scenery)
         add_executable(zoal_ftg_${_test}_test tests/${_test}_test.cpp)
         target_link_libraries(zoal_ftg_${_test}_test PRIVATE zoal_ftg_core)
         target_compile_options(zoal_ftg_${_test}_test PRIVATE ${ZOAL_FTG_WARNINGS})
         add_test(NAME ${_test} COMMAND zoal_ftg_${_test}_test)
     endforeach()
+
+    # The example's log reader, which has no SDK in it either.
+    target_sources(zoal_ftg_atc_log_test PRIVATE examples/xplane_atc/atc_log.cpp)
+    target_include_directories(zoal_ftg_atc_log_test PRIVATE examples/xplane_atc)
+    target_compile_definitions(zoal_ftg_atc_log_test PRIVATE
+        ZOAL_FTG_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
 endif()

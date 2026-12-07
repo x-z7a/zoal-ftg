@@ -1,5 +1,5 @@
 add_library(zoal_ftg_example MODULE
-    atc_source.cpp
+    atc_log.cpp
     plugin.cpp
 )
 target_link_libraries(zoal_ftg_example PRIVATE zoal_ftg::zoal_ftg zoal_ftg_sdk)

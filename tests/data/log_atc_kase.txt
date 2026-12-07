@@ -1,0 +1,181 @@
+0:01:03.571 I/ATC: Tx PQ p=0 121.900: Aspen Pitkin County Field Ground, November 12345, Airbus VC-1 ACJ, 1 POB, request departure for circuits.
+0:01:13.835 I/ATC: Setting assigned runway for p=0 (N12345) at KASE to 15
+0:01:13.835 D/ATC: Route change for p=0 (N12345)
+0:01:13.835 D/ATC: ==================================================
+0:01:13.835 D/ATC: Routing is currently: 
+0:01:13.835 D/ATC:   Raw view: can_edit=false edit_count=0
+0:01:13.835 D/ATC:   Wpt 0: ('gnd_hold') lon=-106.865369, lat=39.222036
+0:01:13.835 D/ATC:     Seg 'Ground Hold': Ground hold - Gate
+0:01:13.835 D/ATC:     <zero-length segment>
+0:01:13.835 D/ATC:   Wpt 1: ('gnd_hold') lon=-106.865369, lat=39.222036
+0:01:13.835 D/ATC:     Seg 'Taxi': Taxi
+0:01:13.835 D/ATC:     Heading 328.921, Length 1275.1 meters / 0.7 NM
+0:01:13.835 D/ATC:   Wpt 2: ('15') lon=-106.873002, lat=39.231845
+0:01:13.835 D/ATC:     Seg 'Takeoff': Runway - Takeoff @ Aspen-Pitkin County/KASE rwy 15
+0:01:13.835 D/ATC:       Taxi seg: 15, 200  rwy 15
+0:01:13.835 D/ATC:       15 -> 3800
+0:01:13.835 D/ATC:       33 -> 3800
+0:01:13.835 D/ATC:     Heading 159.717, Length 2057.3 meters / 1.1 NM
+0:01:13.835 D/ATC:     Altitude Min/Max Unset/Unset ft (Unset/Unset m) variable, Block type = -1
+0:01:13.835 D/ATC:   Wpt 3: ('15 End') lon=-106.864734, lat=39.214510
+0:01:13.835 D/ATC:     Seg 'Vector Departure': veczone = -2 Vector - Departure
+0:01:13.835 D/ATC:     Heading 159.719, Length 4630.0 meters / 2.5 NM
+0:01:13.835 D/ATC:     Altitude Min/Max Unset/Unset ft (Unset/Unset m) variable, Block type = -1
+0:01:13.835 D/ATC:   Wpt 4: ('') lon=-106.846137, lat=39.175495
+0:01:13.835 D/ATC:     Seg 'VFR Flight Segment': VFR
+0:01:13.835 D/ATC:     Heading 359.984, Length 74080.0 meters / 40.0 NM
+0:01:13.835 D/ATC:     Altitude Min/Max Unset/Unset ft (Unset/Unset m) variable, Block type = -1
+0:01:13.835 D/ATC:   Wpt 5: ('') lon=-106.846137, lat=39.840966
+0:01:13.835 D/ATC: ==================================================
+0:01:13.835 D/ATC: p=0 (N12345): InsertFullCircuitSegments() at status Not Contacted
+0:01:13.835 D/ATC: Route change for p=0 (N12345)
+0:01:13.835 D/ATC: ==================================================
+0:01:13.835 D/ATC: Routing is currently: 
+0:01:13.835 D/ATC:   Raw view: can_edit=false edit_count=0
+0:01:13.835 D/ATC:   Wpt 0: ('gnd_hold') lon=-106.865369, lat=39.222036
+0:01:13.835 D/ATC:     Seg 'Ground Hold': Ground hold - Gate
+0:01:13.835 D/ATC:     <zero-length segment>
+0:01:13.835 D/ATC:   Wpt 1: ('gnd_hold') lon=-106.865369, lat=39.222036
+0:01:13.835 D/ATC:     Seg 'Taxi': Taxi
+0:01:13.835 D/ATC:     Heading 328.921, Length 1275.1 meters / 0.7 NM
+0:01:13.835 D/ATC:   Wpt 2: ('15') lon=-106.873002, lat=39.231845
+0:01:13.835 D/ATC:     Seg 'Takeoff': Runway - Takeoff @ Aspen-Pitkin County/KASE rwy 15
+0:01:13.835 D/ATC:       Taxi seg: 15, 200  rwy 15
+0:01:13.835 D/ATC:       15 -> 3800
+0:01:13.835 D/ATC:       33 -> 3800
+0:01:13.835 D/ATC:     Heading 159.717, Length 2057.3 meters / 1.1 NM
+0:01:13.835 D/ATC:     Altitude Min/Max Unset/Unset ft (Unset/Unset m) variable, Block type = -1
+0:01:13.835 D/ATC:   Wpt 3: ('15 End') lon=-106.864734, lat=39.214510
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 0 
+0:01:13.835 D/ATC:     Heading 159.805, Length 17822.6 meters / 9.6 NM
+0:01:13.835 D/ATC:   Wpt 4: ('') lon=-106.793549, lat=39.064228
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 1 
+0:01:13.835 D/ATC:     Heading 69.692, Length 15983.7 meters / 8.6 NM
+0:01:13.835 D/ATC:   Wpt 5: ('') lon=-106.619995, lat=39.113934
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 2 
+0:01:13.835 D/ATC:     Heading 339.951, Length 39845.2 meters / 21.5 NM
+0:01:13.835 D/ATC:   Wpt 6: ('') lon=-106.778908, lat=39.450069
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 3 
+0:01:13.835 D/ATC:     Heading 249.699, Length 12027.3 meters / 6.5 NM
+0:01:13.835 D/ATC:   Wpt 7: ('') lon=-106.910065, lat=39.412510
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 4 
+0:01:13.835 D/ATC:     Heading 189.654, Length 7939.5 meters / 4.3 NM
+0:01:13.835 D/ATC:   Wpt 8: ('') lon=-106.925529, lat=39.342197
+0:01:13.835 D/ATC:     Seg '': Visual Circuit, veczone = 6 
+0:01:13.835 D/ATC:     Heading 159.759, Length 11108.0 meters / 6.0 NM
+0:01:13.835 D/ATC:   Wpt 9: ('') lon=-106.880951, lat=39.248566
+0:01:13.835 D/ATC:     Seg '': Runway - Landing @ Aspen-Pitkin County/KASE rwy 15
+0:01:13.835 D/ATC:     Heading 159.793, Length 1940.7 meters / 1.0 NM
+0:01:13.835 D/ATC:     Altitude Min/Max 7934/7934 ft (2418.6/2418.6 m) variable, Block type = 0
+0:01:13.835 D/ATC:   Wpt 10: ('') lon=-106.873177, lat=39.232204
+0:01:13.835 D/ATC: ==================================================
+0:01:13.868 I/ATC: Tx CC p=0 121.900: November 12345, squawk 0203, information B current, runway 15 taxi via A4 and 33, hold short of runway 15, circuit left.
+0:01:13.868 D/ATC: Route change for p=0 (N12345)
+0:01:13.868 D/ATC: ==================================================
+0:01:13.868 D/ATC: Routing is currently: 
+0:01:13.868 D/ATC:   Raw view: can_edit=false edit_count=0
+0:01:13.868 D/ATC:   Wpt 0: ('begin_slop') lon=-106.865369, lat=39.222036
+0:01:13.868 D/ATC:     Seg '': Taxi
+0:01:13.868 D/ATC:       Taxi seg: , 0 
+0:01:13.868 D/ATC:     Heading 250.361, Length 54.7 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 1: ('partial_begin') lon=-106.865967, lat=39.221870
+0:01:13.868 D/ATC:     Seg '': Taxi
+0:01:13.868 D/ATC:       Taxi seg: , 0 
+0:01:13.868 D/ATC:     Heading 159.906, Length 108.4 meters / 0.1 NM
+0:01:13.868 D/ATC:   Wpt 2: ('') lon=-106.865535, lat=39.220956
+0:01:13.868 D/ATC:     Seg '': Taxi
+0:01:13.868 D/ATC:       Taxi seg: , 0 
+0:01:13.868 D/ATC:     Heading 219.378, Length 70.3 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 3: ('') lon=-106.866052, lat=39.220468
+0:01:13.868 D/ATC:     Seg '': Taxi
+0:01:13.868 D/ATC:       Taxi seg: , 0 
+0:01:13.868 D/ATC:     Heading 249.131, Length 21.9 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 4: ('') lon=-106.866289, lat=39.220398
+0:01:13.868 D/ATC:     Seg 'A4': Taxi
+0:01:13.868 D/ATC:       Taxi seg: A4, 0 
+0:01:13.868 D/ATC:     Heading 250.781, Length 25.0 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 5: ('') lon=-106.866563, lat=39.220324
+0:01:13.868 D/ATC:     Seg 'A4': Taxi
+0:01:13.868 D/ATC:       Taxi seg: A4, 0 
+0:01:13.868 D/ATC:       15 -> 1800
+0:01:13.868 D/ATC:       33 -> 1800
+0:01:13.868 D/ATC:     Heading 249.950, Length 75.0 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 6: ('') lon=-106.867380, lat=39.220093
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.530, Length 337.3 meters / 0.2 NM
+0:01:13.868 D/ATC:   Wpt 7: ('') lon=-106.868748, lat=39.222932
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.167, Length 54.1 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 8: ('') lon=-106.868971, lat=39.223386
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.757, Length 227.8 meters / 0.1 NM
+0:01:13.868 D/ATC:   Wpt 9: ('') lon=-106.869885, lat=39.225306
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.586, Length 54.6 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 10: ('') lon=-106.870106, lat=39.225766
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.716, Length 334.6 meters / 0.2 NM
+0:01:13.868 D/ATC:   Wpt 11: ('') lon=-106.871451, lat=39.228585
+0:01:13.868 D/ATC:     Seg '33': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.840, Length 47.8 meters / 0.0 NM
+0:01:13.868 D/ATC:   Wpt 12: ('') lon=-106.871642, lat=39.228988
+0:01:13.868 D/ATC:     Seg '': Taxi
+0:01:13.868 D/ATC:       Taxi seg: 33, 200  rwy 33
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 339.755, Length 339.0 meters / 0.2 NM
+0:01:13.868 D/ATC:   Wpt 13: ('15') lon=-106.873002, lat=39.231845
+0:01:13.868 D/ATC:     Seg 'Takeoff': Runway - Takeoff @ Aspen-Pitkin County/KASE rwy 15
+0:01:13.868 D/ATC:       Taxi seg: 15, 200  rwy 15
+0:01:13.868 D/ATC:       15 -> 3800
+0:01:13.868 D/ATC:       33 -> 3800
+0:01:13.868 D/ATC:     Heading 159.717, Length 2057.3 meters / 1.1 NM
+0:01:13.868 D/ATC:     Altitude Min/Max Unset/Unset ft (Unset/Unset m) variable, Block type = -1
+0:01:13.868 D/ATC:   Wpt 14: ('15 End') lon=-106.864734, lat=39.214510
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 0 
+0:01:13.868 D/ATC:     Heading 159.805, Length 17822.6 meters / 9.6 NM
+0:01:13.868 D/ATC:   Wpt 15: ('') lon=-106.793549, lat=39.064228
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 1 
+0:01:13.868 D/ATC:     Heading 69.692, Length 15983.7 meters / 8.6 NM
+0:01:13.868 D/ATC:   Wpt 16: ('') lon=-106.619995, lat=39.113934
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 2 
+0:01:13.868 D/ATC:     Heading 339.951, Length 39845.2 meters / 21.5 NM
+0:01:13.868 D/ATC:   Wpt 17: ('') lon=-106.778908, lat=39.450069
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 3 
+0:01:13.868 D/ATC:     Heading 249.699, Length 12027.3 meters / 6.5 NM
+0:01:13.868 D/ATC:   Wpt 18: ('') lon=-106.910065, lat=39.412510
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 4 
+0:01:13.868 D/ATC:     Heading 189.654, Length 7939.5 meters / 4.3 NM
+0:01:13.868 D/ATC:   Wpt 19: ('') lon=-106.925529, lat=39.342197
+0:01:13.868 D/ATC:     Seg '': Visual Circuit, veczone = 6 
+0:01:13.868 D/ATC:     Heading 159.759, Length 11108.0 meters / 6.0 NM
+0:01:13.868 D/ATC:   Wpt 20: ('') lon=-106.880951, lat=39.248566
+0:01:13.868 D/ATC:     Seg '': Runway - Landing @ Aspen-Pitkin County/KASE rwy 15
+0:01:13.868 D/ATC:     Heading 159.793, Length 1940.7 meters / 1.0 NM
+0:01:13.868 D/ATC:     Altitude Min/Max 7934/7934 ft (2418.6/2418.6 m) variable, Block type = 0
+0:01:13.868 D/ATC:   Wpt 21: ('') lon=-106.873177, lat=39.232204
+0:01:13.868 D/ATC: ==================================================
+0:01:27.684 D/ATC: p=0 (N12345): Action Squawk (Success)
+0:01:27.684 D/ATC: p=0 (N12345): Squawk 203
+0:01:27.684 D/ATC: p=0 (N12345): Action IssueInitialTaxiClearance (Success)
+0:01:27.684 D/ATC: p=0 (N12345): Status Taxi (13 points issued )
+0:01:44.471 I/ATC: Tx PR p=0 121.900: Squawk 0203, information B, runway 15 taxi via A4 and 33, hold short of runway 15, circuit left, November 12345.
+0:01:58.097 D/ATC: p=0 (N12345): Action ReadbackDone (Success)
