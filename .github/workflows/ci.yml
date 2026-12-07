@@ -25,4 +25,85 @@ jobs:
         run: make test
       - name: Library and example plugin
         shell: bash
+        # Read on macOS only: one .xpl for Apple Silicon and Intel, and for
+        # systems older than the runner's.
+        env:
+          CMAKE_OSX_ARCHITECTURES: arm64;x86_64
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
         run: make plugin
+      # The plugin folder: this platform's .xpl, and the objects.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-${{ runner.os }}
+          path: build-plugin/zoal-ftg-example/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Every push to main is a release: v<major.minor of CMakeLists.txt>.<run number>.
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    # For codesign and notarytool.
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plugin-*
+          path: artifacts
+      - name: Assemble the plugin folder
+        run: |
+          set -euo pipefail
+          plugin=dist/zoal-ftg-example
+          mkdir -p "${plugin}"
+          for os in macOS Windows Linux; do
+            cp -R "artifacts/plugin-${os}/." "${plugin}/"
+          done
+          cp LICENSE LICENSE-EXCEPTION README.md "${plugin}/"
+          for platform in mac_x64 win_x64 lin_x64; do
+            test -f "${plugin}/${platform}/zoal-ftg-example.xpl"
+          done
+          diff -r resources/objects "${plugin}/objects"
+      - uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          p12-password: ${{ secrets.P12_PASSWORD }}
+      - name: Sign, zip and notarize
+        id: package
+        env:
+          CODESIGN_IDENTITY: ${{ secrets.CODESIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.MAC_DEV_PASSWORD }}
+          APPLE_TEAMID: ${{ secrets.APPLE_TEAMID }}
+        run: |
+          set -euo pipefail
+          codesign --force --timestamp --options runtime --sign "${CODESIGN_IDENTITY}" \
+            dist/zoal-ftg-example/mac_x64/zoal-ftg-example.xpl
+          series="$(sed -nE 's/^ *VERSION ([0-9]+\.[0-9]+)\.[0-9]+$/\1/p' CMakeLists.txt)"
+          test -n "${series}"
+          version="v${series}.${GITHUB_RUN_NUMBER}"
+          zip="dist/zoal-ftg-example-${version}.zip"
+          (cd dist && zip -qrX "$(basename "${zip}")" zoal-ftg-example)
+          unzip -l "${zip}"
+          # Exits 0 for a package Apple rejects, too.
+          xcrun notarytool submit "${zip}" --apple-id "${APPLE_ID}" --password "${APPLE_PASSWORD}" \
+            --team-id "${APPLE_TEAMID}" --wait | tee notary.txt
+          grep -q "status: Accepted" notary.txt
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "zip=${zip}" >> "${GITHUB_OUTPUT}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.package.outputs.version }}
+          ZIP: ${{ steps.package.outputs.zip }}
+        run: |
+          set -euo pipefail
+          # A re-run has the same run number: replace its zip.
+          if gh release view "${VERSION}" >/dev/null 2>&1; then
+            gh release upload "${VERSION}" "${ZIP}" --clobber
+          else
+            gh release create "${VERSION}" "${ZIP}" --target "${GITHUB_SHA}" --title "${VERSION}" --generate-notes \
+              --notes "Unzip and drop the \`zoal-ftg-example\` folder into \`<X-Plane 12>/Resources/plugins/\`."
+          fi
