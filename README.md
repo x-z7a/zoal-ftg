@@ -56,5 +56,4 @@ Don't run the example beside zoal-atc: both light routes.
 
 ## License
 
-GPLv3 with an X-Plane SDK linking exception, as zoal-atc: see `LICENSE` and
-`LICENSE-EXCEPTION`.
+MIT: see `LICENSE`.

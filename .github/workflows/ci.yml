@@ -61,7 +61,7 @@ jobs:
           for os in macOS Windows Linux; do
             cp -R "artifacts/plugin-${os}/." "${plugin}/"
           done
-          cp LICENSE LICENSE-EXCEPTION README.md "${plugin}/"
+          cp LICENSE README.md "${plugin}/"
           for platform in mac_x64 win_x64 lin_x64; do
             test -f "${plugin}/${platform}/zoal-ftg-example.xpl"
           done
