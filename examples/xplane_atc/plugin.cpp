@@ -22,6 +22,10 @@ struct AtcLog {
 std::optional<AtcLog> g_atc;
 
 float poll_atc(float, float, int, void *) {
+  // X-Plane holds the log's latest lines in buffers of its own, out of
+  // fflush's reach. XPLMDebugString flushes all its logs, not just Log.txt
+  // (seen in 12.4.4, undocumented); the empty string adds nothing to that one.
+  XPLMDebugString("");
   g_atc->tail.read_into(g_atc->parser);
   if (const auto &route = g_atc->parser.route()) {
     zoal_ftg::set_route(*route);
